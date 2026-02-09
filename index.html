@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industrial Drafting: Funnel Analysis</title>
+    <style>
+        :root {
+            --blueprint-bg: #fdfaf5; 
+            --ink-blue: #1a3a5f;     
+            --highlight: #d35400;    
+            --grid-line: rgba(26, 58, 95, 0.08);
+            --safety-red: #c0392b;
+        }
+
+        body {
+            background-color: var(--blueprint-bg);
+            background-image: 
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--ink-blue);
+            font-family: 'Courier New', Courier, monospace;
+            padding: 60px; 
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            box-sizing: border-box;
+            border: 20px solid white; 
+        }
+
+        /* COORDINATE RULERS */
+        body::before {
+            content: "A . . . . . . . . . B . . . . . . . . . C . . . . . . . . . D";
+            position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+            letter-spacing: 15px; font-weight: bold; font-size: 14px;
+        }
+        body::after {
+            content: "1 \A . \A . \A . \A 2 \A . \A . \A . \A 3 \A . \A . \A . \A 4";
+            position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+            white-space: pre; font-weight: bold; line-height: 2.5;
+        }
+
+        header {
+            text-align: left; border-bottom: 3px solid var(--ink-blue);
+            width: 100%; max-width: 1100px; margin-bottom: 40px;
+            padding-bottom: 10px;
+        }
+
+        /* FUNNEL GRID SYSTEM */
+        .funnel-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            width: 100%;
+        }
+
+        .draft-box {
+            background: white; border: 1px solid var(--ink-blue);
+            padding: 20px; min-height: 180px; width: 300px;
+            position: relative; cursor: pointer; transition: all 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        .draft-box:hover {
+            transform: scale(1.03);
+            box-shadow: 10px 10px 0px var(--highlight);
+            z-index: 10;
+        }
+
+        .box-label {
+            font-size: 0.7rem; text-decoration: underline;
+            margin-bottom: 10px; display: block; font-weight: bold;
+        }
+
+        .solution-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(26, 58, 95, 0.98);
+            color: white; padding: 25px; box-sizing: border-box;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; opacity: 0; transform: scale(0.9);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            pointer-events: none;
+            border: 4px double white;
+        }
+
+        .draft-box.active .solution-overlay {
+            opacity: 1; transform: scale(1); pointer-events: all;
+        }
+
+        /* FINAL ROOT CAUSE BOX (Row 3) */
+        .root-cause-box { 
+            border: 3px solid var(--safety-red);
+            background: #fff8f8;
+            width: 450px !important; /* Wider for emphasis */
+        }
+        .root-cause-box .solution-overlay { background: var(--safety-red); }
+
+        .title-block {
+            position: fixed; bottom: 20px; right: 20px;
+            width: 250px; border: 2px solid var(--ink-blue);
+            background: white; z-index: 100; padding: 8px; font-size: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>FORM WITHOUT SOUL</h1>
+        <div style="font-size: 0.8rem;">REF NO: 5-WHY-FUNNEL-09 | REV: 09</div>
+    </header>
+
+    <div class="funnel-container">
+        <div class="row">
+            <div class="draft-box" onclick="this.classList.toggle('active')">
+                <span class="box-label">01: EDUCATION</span>
+                <div>The  decline of teachers and programs</div>
+                <div class="solution-overlay">Hiring specialized industrial teachers. Conduct an apprenticeship program.</div>
+            </div>
+            <div class="draft-box" onclick="this.classList.toggle('active')">
+                <span class="box-label">02: PERCEPTION</span>
+                <div>Commonly seen as non-”core-knowledge” compared to other courses and subjects.</div>
+                <div class="solution-overlay">Modernizing/Update the curriculum</div>
+            </div>
+            <div class="draft-box" onclick="this.classList.toggle('active')">
+                <span class="box-label">03: COLLABORATION</span>
+                <div>Lack of Collaboration </div>
+                <div class="solution-overlay">Have Industrial Art Workers attend conferences and workshops</div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="draft-box" onclick="this.classList.toggle('active')">
+                <span class="box-label">04: STRUCTURE</span>
+                <div>No clear structure of industrial knowledge </div>
+                <div class="solution-overlay">Conducting skill analysis</div>
+            </div>
+            <div class="draft-box" onclick="this.classList.toggle('active')">
+                <span class="box-label">05: RESOURCES</span>
+                <div>Not enough budget to use tools.</div>
+                <div class="solution-overlay">Increase the educational support towards Industrial Art workers.</div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="draft-box root-cause-box" onclick="this.classList.toggle('active')">
+                <span class="box-label" style="color:var(--safety-red)">06: Root Cause</span>
+                <div style="font-weight: bold;">The lacking education of Industrial Art workers</div>
+                <div class="solution-overlay">
+                    <div>
+                        <strong>Solution:</strong> Build programs and support Industrial Art workers<br>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="title-block">
+        <div style="font-weight:bold; border-bottom: 1px solid var(--ink-blue); margin-bottom: 5px;">PROJECT: INDUSTRIAL ARTS</div>
+        <div>STATUS: FINAL ANALYSIS</div>
+    </div>
+
+</body>
+</html>
